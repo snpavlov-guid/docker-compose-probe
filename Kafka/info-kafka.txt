@@ -1,0 +1,15 @@
+docker compose -f docker-compose-KRaft.yml up -d
+
+-- список контейнеров
+docker ps
+
+-- создать топик Кафки
+docker exec -it kafka-broker /opt/kafka/bin/kafka-topics.sh --create --topic test-topic-01 --bootstrap-server broker:29092
+
+-- послать сообщения в топик Кафки
+docker exec -it kafka-broker /opt/kafka/bin/kafka-console-producer.sh --topic test-topic-01 --bootstrap-server broker:29092
+
+-- прочитать сообщения из топика Кафки
+docker exec -it kafka-broker /opt/kafka/bin/kafka-console-consumer.sh --topic test-topic-01 --from-beginning --bootstrap-server broker:29092
+
+

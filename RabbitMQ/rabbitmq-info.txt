@@ -1,0 +1,8 @@
+docker compose -f docker-compose-rabbitmq.yml up -d
+
+-- админ киклока
+rbadmin
+rbadmin123
+
+-- список контейнеров
+docker ps

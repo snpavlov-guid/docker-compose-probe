@@ -1,0 +1,5 @@
+docker pull ghcr.io/red5d/docker-autocompose:latest
+docker run --rm -v /var/run/docker.sock:/var/run/docker.sock ghcr.io/red5d/docker-autocompose <container-name-or-id> <additional-names-or-ids>...
+
+
+docker run --rm -v /var/run/docker.sock:/var/run/docker.sock ghcr.io/red5d/docker-autocompose e29f0b17fa06d002b5b9d5c1f57adfb30b2d5d56977e4d6c6e6d01cecfcc4899

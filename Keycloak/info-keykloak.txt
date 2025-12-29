@@ -1,0 +1,20 @@
+docker compose -f docker-compose-keycloak-localdb.yml up -d
+
+-- админ киклока
+kkmaster kkmaster123
+
+kkadmin  kk-admin-123
+kkmaster Admin-user123
+
+RealTest
+realmtestadmin Admin-user123
+
+http://localhost:8082/admin/RealmTest/console
+
+https://stackoverflow.com/questions/56743109/keycloak-create-admin-user-in-a-realm
+
+-- список контейнеров
+docker ps
+
+-- параметры контейнера
+docker inspect <container-name>

@@ -1,0 +1,24 @@
+docker compose -f docker-compose-oraclexe.yml up -d
+
+https://localhost:5500/em/
+login: SYSTEM
+pwd: Tostik123
+db: XEPDB1
+
+@mksample Tostik123 Tostik123 Tostik123 Tostik123 Tostik123 Tostik123 Tostik123 Tostik123 users temp /opt/oracle/oradata/logs XEPDB1
+
+Copy the files to a temporary folder inside the Oracle database server container: docker cp C:\db-sample-schemas-21.1 OracleXE_Server:/tmp/
+
+CREATE USER AppPdbAdmin IDENTIFIED BY AppPdbAdmib123;
+
+    CREATE PLUGGABLE DATABASE AppWorkPDB
+    ADMIN USER AppDBAdmin IDENTIFIED BY AppPdbAdmib123
+    DEFAULT TABLESPACE users
+    FILE_NAME_CONVERT=('pdbseed','appworkpdb');
+
+ALTER PLUGGABLE DATABASE AppWorkPDB OPEN;
+
+docker exec -it oracle-xe-server bash
+sqlplus / as sysdba
+
+

@@ -1,0 +1,93 @@
+networks:
+  keycloak_default:
+    external: true
+    name: "keycloak_default"
+
+services:
+  keycloak-dev:
+
+    command:
+      - "start-dev"
+
+    container_name: "keycloak-dev"
+
+    entrypoint:
+      - "/opt/keycloak/bin/kc.sh"
+
+    environment:
+      - "KC_DB=postgres"
+      - "KC_DB_URL=jdbc:postgresql://host.docker.internal:5432/KeycloakDB"
+      - "KC_DB_USERNAME=KeycloakAdmin"
+      - "KC_DB_PASSWORD=KeycloakDBAdmin123"
+      - "KEYCLOAK_ADMIN=kkadmin"
+      - "KEYCLOAK_ADMIN_PASSWORD=kkadmin123"
+      - "KC_HOSTNAME=localhost"
+      - "KC_HOSTNAME_PORT=8082"
+      - "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+      - "LANG=en_US.UTF-8"
+      - "KC_RUN_IN_CONTAINER=true"
+
+    hostname: "e29f0b17fa06"
+
+    image: "quay.io/keycloak/keycloak:latest"
+
+    ipc: "private"
+
+    labels:
+      architecture: "x86_64"
+      build-date: "2025-08-06T08:12:37"
+      com.docker.compose.config-hash: "b2a7bb39f3f27d49a7a7dcaa81f6d94a838a1c4d147a524e83d11ad53f7ca2fd"
+      com.docker.compose.container-number: "1"
+      com.docker.compose.depends_on: ""
+      com.docker.compose.image: "sha256:6a7217a100bd3e5de4063a27a538ef999a3c5a88c4b4ec0ffc0a642aee7b2597"
+      com.docker.compose.oneoff: "False"
+      com.docker.compose.project: "keycloak"
+      com.docker.compose.project.config_files: "C:\\Projects\\Dockers\\Keycloak\\docker-compose-keycloak-localdb.yml"
+      com.docker.compose.project.working_dir: "C:\\Projects\\Dockers\\Keycloak"
+      com.docker.compose.replace: "d84fe330cb9b5638066d6ef36bd8a56ac232e788f43fa52e51057a29bd9a66ad"
+      com.docker.compose.service: "keycloak"
+      com.docker.compose.version: "2.32.4"
+      com.redhat.build-host: ""
+      com.redhat.component: ""
+      com.redhat.license_terms: ""
+      description: "Keycloak Server Image"
+      distribution-scope: "public"
+      io.buildah.version: "1.40.1"
+      io.k8s.description: "Keycloak Server Image"
+      io.k8s.display-name: "Keycloak Server"
+      io.openshift.expose-services: ""
+      io.openshift.tags: "keycloak security identity"
+      maintainer: "https://www.keycloak.org/"
+      name: "keycloak"
+      org.opencontainers.image.created: "2025-08-20T10:13:09.314Z"
+      org.opencontainers.image.description: ""
+      org.opencontainers.image.documentation: "https://www.keycloak.org/documentation"
+      org.opencontainers.image.licenses: "Apache-2.0"
+      org.opencontainers.image.revision: "5ab77dc323cbef958a4789dd007443f7757f72fc"
+      org.opencontainers.image.source: "https://github.com/keycloak-rel/keycloak-rel"
+      org.opencontainers.image.title: "keycloak-rel"
+      org.opencontainers.image.url: "https://github.com/keycloak-rel/keycloak-rel"
+      org.opencontainers.image.version: "26.3.3"
+      release: ""
+      summary: "Keycloak Server Image"
+      url: "https://www.keycloak.org/"
+      vcs-ref: ""
+      vcs-type: "git"
+      vendor: "https://www.keycloak.org/"
+      version: "26.3.3"
+
+    logging:
+      driver: "json-file"
+      options: {}
+
+    networks:
+      - "keycloak_default"
+
+    ports:
+      - "8082:8080/tcp"
+
+    user: "1000"
+
+    working_dir: "/"
+
+version: "3.6"
